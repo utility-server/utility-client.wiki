@@ -4,17 +4,17 @@
 
 ---
 
-#### 1.   [Installation](installation)
-#### 2.   [Execution Modes](execution-modes)
-#### 3.   [Configuration](configuration)
-#### 4.   [Client Management](client-management)
-#### 5.   [Cache Management](cache-management)
-#### 6.   [Log Management](log-management)
-#### 7.   [User & Security Operations](user--security-operations)
-#### 8.   [Statistics & Plans](statistics--plans)
-#### 9.   [Session Management](session-management)
-#### 10.   [Miscellaneous](miscellaneous)
-#### 11.   [Command Reference](command-reference)
+#### 1.   [Installation](Installation)
+#### 2.   [Execution Modes](Execution-Modes)
+#### 3.   [Configuration](Configuration)
+#### 4.   [Client Management](Client-Management)
+#### 5.   [Cache Management](Cache-Management)
+#### 6.   [Log Management](Log-Management)
+#### 7.   [User & Security Operations](User-And-Security-Operations)
+#### 8.   [Statistics & Plans](Statistics-And-Plans)
+#### 9.   [Session Management](Session-Management)
+#### 10.   [Miscellaneous](Miscellaneous)
+#### 11.   [Command Reference](Command-Reference)
 
 ---
 
