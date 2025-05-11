@@ -4,18 +4,17 @@
 
 ---
 
-## Table of Contents
-1. [Installation](#installation)
-2. [Execution Modes](#execution-modes)
-3. [Configuration](#configuration)
-4. [Client Management](#client-management)
-5. [Cache Management](#cache-management)
-6. [Log Management](#log-management)
-7. [User & Security Operations](#user--security-operations)
-8. [Statistics & Plans](#statistics--plans)
-9. [Session Management](#session-management)
-10. [Miscellaneous](#miscellaneous)
-11. [Command Reference](#command-reference)
+#### 1.   [Installation](#installation)
+#### 2.   [Execution Modes](#execution-modes)
+#### 3.   [Configuration](#configuration)
+#### 4.   [Client Management](#client-management)
+#### 5.   [Cache Management](#cache-management)
+#### 6.   [Log Management](#log-management)
+#### 7.   [User & Security Operations](#user--security-operations)
+#### 8.   [Statistics & Plans](#statistics--plans)
+#### 9.   [Session Management](#session-management)
+#### 10.   [Miscellaneous](#miscellaneous)
+#### 11.   [Command Reference](#command-reference)
 
 ---
 
