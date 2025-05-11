@@ -1,327 +1,61 @@
-## Utility Client Documentation
+## Utility Client Manual
+
+**Utility Client** is a versatile command-line tool designed to manage Utility Server's operations, including configuration management, client onboarding, caching, logging, and system monitoring. It supports both standard CLI and an interactive shell mode.
+
+---
+
+## Table of Contents
+1. [Installation](#installation)
+2. [Execution Modes](#execution-modes)
+3. [Configuration](#configuration)
+4. [Client Management](#client-management)
+5. [Cache Management](#cache-management)
+6. [Log Management](#log-management)
+7. [User & Security Operations](#user--security-operations)
+8. [Statistics & Plans](#statistics--plans)
+9. [Session Management](#session-management)
+10. [Miscellaneous](#miscellaneous)
+11. [Command Reference](#command-reference)
+
+---
+
+## Command Reference
+
+| Command                    | Description                                      |
+|----------------------------|--------------------------------------------------|
+| -activateAccount           | Activate an account using email ID              |
+| -assignNewPlan             | Assign a new plan to a client                   |
+| -clearHistory              | Clear all historical commands (interactive)     |
+| -downloadLogReport         | Download log reports                            |
+| -fetchLiveLogs             | Fetch live system logs                          |
+| -getStats=<MONTH>          | Retrieve monthly stats                          |
+| -help                      | Show help info                                  |
+| -history                   | Show past commands (interactive only)           |
+| -listClients               | List all configured clients                     |
+| -loadClient=<...>          | Load or switch to a specific client             |
+| -login                     | Login to your account                           |
+| -logout                    | Logout from current session                     |
+| -myOrders                  | View your confirmed orders                      |
+| -onboardClient             | Start onboarding a new client                   |
+| -printConfig               | Display current config                          |
+| -purgeAllCache             | Clear all cache data                            |
+| -purgeURLCache             | Purge specific URLs from cache                  |
+| -pushAccessKey             | Set a new access key                            |
+| -pushSecretKey             | Set a new secret key                            |
+| -reloadMyConf              | Reload cached configs                           |
+| -resetPassword             | Trigger password reset                          |
+| -rotateAccessKey           | Rotate access key                               |
+| -rotateSecretKey           | Rotate secret key                               |
+| -setActiveModule           | Set the active module                           |
+| -setConfig                 | Configure Utility Client                        |
+| -showPlans                 | List available plans                            |
+| -sitemap                   | Manage sitemap (Add, Update, Flush, etc.)       |
+| -terminateSession          | End all active sessions                         |
+| -update                    | Update Utility Client (requires `sudo`)         |
+| -updateTTL=<TTL>           | Set TTL for cached entries                      |
+| -validateTxn=<txn>         | Validate a transaction ID                       |
+| -ver                       | Display Utility Client version                  |
+| -warmupCache               | Prefetch & warm cache                           |
+| -whitelistIPs              | Whitelist IPs for access                        |
+| -whoami                    | Show current logged-in user                     |
 
-### Summary
-
-**Utility Client** is a versatile tool designed to streamline the management of your Utility Server's configuration. It empowers you to download logs, monitor stats, manage cache, whitelist IPs, and much more. The client operates in two modes: direct command mode from the bash and interactive mode with its own shell.
-
-### Table of Contents
-
-1. **Introduction**
-    - Overview
-    - Purpose
-    - Modes of Operation
-
-2. **Setting Up Utility Client on Linux**
-    - Download Utility Client
-    - Install Utility Client
-
-3. **Configuring Utility Client**
-    - Running the `-setConfig` Command
-    - Required Information for Configuration
-
-4. **Managing Multiple Configurations**
-    - Configuring Multiple Clients
-    - Reviewing Loaded Configuration
-    - Listing and Loading Clients
-
-5. **Reloading Server Cache Configuration**
-    - Command for Reloading Configuration
-
-6. **Cache Management**
-    - Purging Full Cache
-    - Purging URL-Specific Cache
-    - Updating Time To Live (TTL)
-    - Cache Warmup
-
-7. **Whitelisting IPs**
-    - Command for Whitelisting IPs
-
-8. **Viewing Stats**
-    - Command for Viewing Stats
-
-9. **User Account Management**
-    - Activating an Account
-    - Logging In and Out
-    - Requesting Password Reset
-
-10. **Client Onboarding**
-    - Initiating Client Onboarding
-
-11. **Downloading and Monitoring Logs**
-    - Downloading Log Reports
-    - Fetching Live Logs
-
-12. **Updating and Managing Keys**
-    - Pushing Access and Secret Keys
-    - Rotating Access and Secret Keys
-
-13. **Validating Transactions**
-    - Command for Validating Transactions
-
-14. **Viewing Available Plans**
-    - Command for Showing Available Plans
-
-15. **Updating Utility Client**
-    - Command for Updating to Latest Version
-
-16. **Session Management**
-    - Terminating Active Sessions
-
-17. **Viewing User Information**
-    - Displaying Logged-In User
-    - Displaying Utility Client Version
-
-18. **Help**
-    - Showing Detailed Usage Information
-
-### Detailed Sections
-
-1. **Introduction**
-
-   **Utility Client** is a versatile tool designed to streamline the management of your Utility Server's configuration. It empowers you to download logs, monitor stats, manage cache, whitelist IPs, and much more. The client operates in two modes:
-   - **Direct Command Mode:** Run commands directly from the bash shell.
-   - **Interactive Mode:** Start Utility Client's own shell to accept direct commands.
-
-2. **Setting Up Utility Client on Linux**
-
-   **Download Utility Client:**
-
-   ```bash
-   $ wget https://github.com/utility-server/utility-client/raw/main/UtilityClient-Debin-amd64-3.02.deb
-   ```
-
-   **Install Utility Client:**
-
-   ```bash
-   $ sudo dpkg -i UtilityClient-Debin-amd64-3.02.deb
-   ```
-
-3. **Configuring Utility Client**
-
-   Use the `-setConfig` command to configure Utility Client. Here’s how to execute it:
-
-   ```bash
-   $ utility-client -setConfig
-   ```
-
-   **Prompts:**
-
-   Upon running the command, you’ll be prompted to provide the following information:
-
-   * Registered Domain (e.g., [www.yourbusiness.com](https://www.yourbusiness.com))
-   * ClientID (Your Client ID)
-   * End Point (As shared)
-   * Access Key (Access Key as shared)
-   * Client Secret (Client Secret as shared)
-   * SitemapURL (e.g., [https://www.mydomain.com/sitemap.xml](https://www.mydomain.com/sitemap.xml))
-   * ConcurrentThread (Number of Concurrent Threads)
-
-4. **Managing Multiple Configurations**
-
-   **Configuring Multiple Clients:**
-
-   Follow the steps mentioned in "Configuring Utility Client" for each client. Each configuration will generate a separate file named `common-client-[CLIENT ID].conf`. The last configured client will be preloaded and activated by default.
-
-   **Reviewing Loaded Configuration:**
-
-   ```bash
-   $ utility-client -printConfig
-   ```
-
-   **Listing and Loading Clients:**
-
-   ```bash
-   # List all configurations
-   $ utility-client -loadClient=<LIST>
-
-   # Load a specific configuration
-   $ utility-client -loadClient="<CLIENT ID>"
-   ```
-
-5. **Reloading Server Cache Configuration**
-
-   ```bash
-   $ utility-client -reloadMyConf
-   ```
-
-6. **Cache Management**
-
-   **Purging Full Cache:**
-
-   ```bash
-   $ utility-client -purgeAllCache
-   ```
-
-   **Purging URL-Specific Cache:**
-
-   ```bash
-   # Purge cache for a single URL
-   $ utility-client -purgeURLCache <URI>
-
-   # Purge cache for multiple URLs from a file
-   $ utility-client -purgeURLCache ./path/to/URLlist_FILE
-   ```
-
-   **Updating Time To Live (TTL):**
-
-   ```bash
-   $ utility-client -updateTTL=<TTL>
-   ```
-
-   **Cache Warmup:**
-
-   ```bash
-   # Warmup cache from Sitemap.xml
-   $ utility-client -warmupCache
-
-   # Warmup cache from a URL list file
-   $ utility-client -warmupCache ./path/to/URLlist_FILE
-   ```
-
-7. **Whitelisting IPs**
-
-   ```bash
-   $ utility-client -whitelistIPs <Space separated IPV4 and IPV6>
-   ```
-
-8. **Viewing Stats**
-
-   ```bash
-   $ utility-client -getStats=<MONTH>
-   ```
-
-9. **User Account Management**
-
-   **Activating an Account:**
-
-   ```bash
-   $ utility-client -activateAccount
-   ```
-
-   **Logging In and Out:**
-
-   ```bash
-   # Log in
-   $ utility-client -login
-
-   # Log out
-   $ utility-client -logout
-   ```
-
-   **Requesting Password Reset:**
-
-   ```bash
-   $ utility-client -resetPassword
-   ```
-
-10. **Client Onboarding**
-
-    **Initiating Client Onboarding:**
-
-    ```bash
-    $ utility-client -onboardClient
-    ```
-
-11. **Downloading and Monitoring Logs**
-
-    **Downloading Log Reports:**
-
-    ```bash
-    $ utility-client -downloadLogReport
-    ```
-
-    **Fetching Live Logs:**
-
-    ```bash
-    $ utility-client -fetchLiveLogs
-    ```
-
-12. **Updating and Managing Keys**
-
-    **Pushing Access and Secret Keys:**
-
-    ```bash
-    # Push a new access key
-    $ utility-client -pushAccessKey
-
-    # Push a new secret key
-    $ utility-client -pushSecretKey
-    ```
-
-    **Rotating Access and Secret Keys:**
-
-    ```bash
-    # Rotate the access key
-    $ utility-client -rotateAccessKey
-
-    # Rotate the secret key
-    $ utility-client -rotateSecretKey
-    ```
-
-13. **Validating Transactions**
-
-    ```bash
-    $ utility-client -validateTxn=<transaction>
-    ```
-
-14. **Viewing Available Plans**
-
-    ```bash
-    $ utility-client -showPlans
-    ```
-
-15. **Updating Utility Client**
-
-    ```bash
-    $ utility-client -update
-    ```
-
-16. **Session Management**
-
-    ```bash
-    $ utility-client -terminateSession
-    ```
-
-17. **Viewing User Information**
-
-    **Displaying Logged-In User:**
-
-    ```bash
-    $ utility-client -whoami
-    ```
-
-    **Displaying Utility Client Version:**
-
-    ```bash
-    $ utility-client -ver
-    ```
-
-18. **Help**
-
-    ```bash
-    $ utility-client -help
-    ```
-
-### Operating Modes
-
-1. **Direct Command Mode**
-
-   Run commands directly from the bash shell:
-
-   ```bash
-   $ utility-client -command arguments
-   ```
-
-2. **Interactive Mode**
-
-   Start Utility Client's own shell to accept direct commands. To enter interactive mode:
-
-   ```bash
-   $ utility-server
-   ```
-
-   The prompt will change to:
-
-   ```bash
-   ֎> -command arguments
-   ```
